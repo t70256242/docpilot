@@ -1,0 +1,8 @@
+project            = "docpilot"
+environment        = "dev"
+region             = "eu-west-2"
+llm_provider       = "openai"
+llm_model          = "gpt-4.1-mini"
+embedding_provider = "openai"
+alarm_email        = "you@example.com"
+github_repository  = "your-github-user/docpilot"

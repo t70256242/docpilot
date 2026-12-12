@@ -1,0 +1,51 @@
+groups:
+  - name: docpilot
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(docpilot_http_requests_total{status=~"5.."}[5m]))
+            / clamp_min(sum(rate(docpilot_http_requests_total[5m])), 1e-9) > 0.05
+        for: 5m
+        labels: {severity: page}
+        annotations:
+          summary: "More than 5% of requests are failing"
+
+      - alert: SlowAnswers
+        expr: |
+          histogram_quantile(0.95, sum by (le) (
+            rate(docpilot_http_request_duration_seconds_bucket{route=~"/ask|/agent"}[10m]))) > 10
+        for: 10m
+        labels: {severity: ticket}
+        annotations:
+          summary: "p95 answer latency above 10s"
+
+      - alert: LLMErrors
+        expr: sum(rate(docpilot_llm_calls_total{status="error"}[5m])) > 0.1
+        for: 5m
+        labels: {severity: page}
+        annotations:
+          summary: "LLM provider is erroring (rate limits / outage?)"
+
+      - alert: LLMSpendSpike
+        expr: sum(increase(docpilot_llm_cost_usd_total[1h])) > 5
+        labels: {severity: ticket}
+        annotations:
+          summary: "LLM spend above $5 in the last hour"
+
+      - alert: RisingNoAnswerRate
+        expr: |
+          sum(rate(docpilot_no_answer_total[1h]))
+            / clamp_min(sum(rate(docpilot_http_requests_total{route=~"/ask|/agent"}[1h])), 1e-9) > 0.3
+        for: 30m
+        labels: {severity: ticket}
+        annotations:
+          summary: "Over 30% of questions get 'I don't know' — likely knowledge-base gaps"
+
+      - alert: NegativeFeedbackSpike
+        expr: |
+          sum(increase(docpilot_feedback_total{rating="down"}[1h]))
+            / clamp_min(sum(increase(docpilot_feedback_total[1h])), 1) > 0.4
+        for: 1h
+        labels: {severity: ticket}
+        annotations:
+          summary: "More than 40% thumbs-down feedback in the last hour"
