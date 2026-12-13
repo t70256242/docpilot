@@ -1,6 +1,6 @@
 # DocPilot — production-style RAG + agent service
 
-[![CI / CD](https://github.com/t70256242/docpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/YOUR_USER/docpilot/actions/workflows/ci.yml)
+[![CI / CD](https://github.com/t70256242/docpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/t70256242/docpilot/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-async-009688)
 ![pgvector](https://img.shields.io/badge/Postgres-pgvector-336791)
