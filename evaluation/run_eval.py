@@ -28,7 +28,9 @@ DEFAULT_DATASET = Path(__file__).parent / "datasets" / "golden.jsonl"
 
 
 def load_dataset(path: Path) -> list[dict]:
-    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    return [
+        json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()
+    ]
 
 
 async def evaluate(mode: str, dataset: list[dict], use_judge: bool, concurrency: int) -> dict:
@@ -181,7 +183,7 @@ def main() -> None:
 
     dataset = load_dataset(args.dataset)
     if args.rescore:
-        report = rescore(json.loads(args.rescore.read_text()), dataset)
+        report = rescore(json.loads(args.rescore.read_text(encoding="utf-8")), dataset)
         stem = args.rescore.with_name(args.rescore.stem + "_rescored")
     else:
         if args.limit and args.limit < len(dataset):  # evenly spaced: every category covered
@@ -191,8 +193,8 @@ def main() -> None:
         report["timestamp"] = datetime.now(UTC).isoformat(timespec="seconds")
         args.out.mkdir(parents=True, exist_ok=True)
         stem = args.out / f"eval_{args.mode}_{datetime.now(UTC):%Y%m%dT%H%M%S}"
-    stem.with_suffix(".json").write_text(json.dumps(report, indent=2))
-    stem.with_suffix(".md").write_text(to_markdown(report))
+    stem.with_suffix(".json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+    stem.with_suffix(".md").write_text(to_markdown(report), encoding="utf-8")
 
     summary = {k: v for k, v in report["summary"].items() if k != "by_category"}
     print(json.dumps(summary, indent=2))

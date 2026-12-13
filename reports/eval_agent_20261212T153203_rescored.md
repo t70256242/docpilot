@@ -1,5 +1,5 @@
-# Evaluation report — agent (qwen3.5:4b)
-_2026-12-12T15:32:03+00:00_ · 20 examples
+# Evaluation report â€” agent (qwen3.5:4b)
+_2026-12-12T15:32:03+00:00_ Â· 20 examples
 
 | metric | score |
 |---|---|

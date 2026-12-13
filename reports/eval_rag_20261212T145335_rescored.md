@@ -1,5 +1,5 @@
-# Evaluation report — rag (qwen3.5:4b)
-_2026-12-12T14:53:35+00:00_ · 20 examples
+# Evaluation report â€” rag (qwen3.5:4b)
+_2026-12-12T14:53:35+00:00_ Â· 20 examples
 
 | metric | score |
 |---|---|
